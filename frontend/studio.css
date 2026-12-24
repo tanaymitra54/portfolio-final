@@ -18,6 +18,10 @@
   overflow-x: clip;
 }
 
+/* Scrolling past either end shows the page's own black, never a light strip. */
+html:has(.studio) { background: #0c0c0c; overscroll-behavior-y: none; }
+html:has(.studio) body { background: none; }
+
 .studio ::selection { background: var(--yellow); color: var(--ink); }
 .studio :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
 
@@ -73,7 +77,43 @@
 .bar-nav a[aria-current] { background: var(--cream); color: #000; }
 .bar-nav :active { transform: scale(0.97); }
 
-/* ---------- Hero: film grain (layout lives in components/ui/prisma-hero.tsx) ---------- */
+/* ---------- Hero (text layout lives in components/ui/prisma-hero.tsx) ---------- */
+/* The pin is as tall as the screen gets once a phone hides its toolbar, so the next plate cannot
+   peek in. The text sits on the smaller height, so the toolbar never covers it. */
+.studio { --pin: max(100vh, 480px); --shown: max(100vh, 480px); }
+@supports (height: 100lvh) { .studio { --pin: max(100lvh, 480px); --shown: max(100svh, 480px); } }
+.prisma-stage { height: calc(var(--pin) * 2 + 24px); }
+.prisma-pin { height: var(--pin); }
+.prisma-text { bottom: calc(var(--pin) - var(--shown)); }
+
+.cliffs { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #131e26; }
+.cliffs-frame { position: absolute; left: 50%; top: 50%; width: calc(max(100cqw, 178.8cqh) * 1.06); aspect-ratio: 1920 / 1074; translate: -51% -50%; }
+.cliffs-frame > .depth { position: absolute; inset: 0; will-change: transform; }
+.depth-sky { transform: translate3d(calc(var(--mx, 0) * -0.6%), calc(var(--p, 0) * 4% + var(--my, 0) * -0.4%), 0) scale(calc(1 + var(--p, 0) * 0.07)); transform-origin: 50% 100%; }
+.depth-mist { transform: translate3d(calc(var(--mx, 0) * -1.4%), calc(var(--p, 0) * 3% + var(--my, 0) * -0.8%), 0); }
+.depth-cliff { transform: translate3d(calc(var(--mx, 0) * -2.4%), calc(var(--my, 0) * -1.2%), 0) scale(calc(1 + var(--p, 0) * 0.16)); transform-origin: 50% 100%; }
+.depth-cliff img { width: 100%; height: 100%; max-width: none; user-select: none; }
+/* Only the person moves in the original film, so only that patch is video. */
+.depth-cliff video {
+  position: absolute;
+  left: 39.583%;
+  top: 43.762%;
+  width: 17.708%;
+  height: 37.244%;
+  -webkit-mask: radial-gradient(closest-side, #000 72%, #0000);
+  mask: radial-gradient(closest-side, #000 72%, #0000);
+}
+/* Three copies side by side; sliding by exactly one lands on an identical picture. */
+.drift { position: absolute; background-repeat: repeat-x; background-size: calc(100% / 3) 100%; animation: drift linear infinite; will-change: transform; }
+.drift-clouds { inset: 0 auto 0 -96.875%; width: 290.625%; background-image: url("/hero/clouds.webp"); animation-duration: 150s; }
+.drift-mist { top: 52.14%; height: 39.11%; left: -83.333%; width: 250%; background-image: url("/hero/mist.webp"); animation-duration: 80s; }
+@keyframes drift { to { transform: translate3d(calc(100% / 3), 0, 0); } }
+.glow { position: absolute; inset: 0; background: radial-gradient(38% 46% at 66% 12%, rgb(255 176 108 / 0.34), #0000); mix-blend-mode: screen; animation: glow 11s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.15; } to { opacity: 1; } }
+.studio[data-motion="off"] .drift, .studio[data-motion="off"] .glow { animation-play-state: paused; }
+@media (max-width: 767px) { .cliffs { bottom: 18%; } }
+
+/* Film grain. */
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
@@ -81,7 +121,7 @@
 /* ---------- Plates ---------- */
 .plate { position: relative; z-index: 1; }
 
-.about { margin-top: -100vh; margin-top: -100svh; padding: 144px 0 96px; background: var(--grey); }
+.about { margin-top: calc(var(--pin) * -1); padding: 144px 0 96px; background: var(--grey); }
 .lead { max-width: 24em; font-size: clamp(27px, 3.6vw, 50px); font-weight: 500; line-height: 1.18; letter-spacing: -0.025em; text-wrap: pretty; }
 .micro { white-space: nowrap; }
 .switch {
@@ -90,7 +130,7 @@
   width: 1.55em;
   height: 0.86em;
   margin: 0 0.12em 0 0.24em;
-  vertical-align: -0.06em;
+  vertical-align: middle;
   border-radius: 0.2em;
   background: #7c858c;
   cursor: pointer;
@@ -239,9 +279,42 @@
 .studio[data-motion="on"] .brick { transition: transform 520ms var(--out), opacity 200ms; }
 .studio[data-motion="on"] .brick:nth-child(3n + 2) { transition-delay: 70ms; }
 .studio[data-motion="on"] .brick:nth-child(3n) { transition-delay: 120ms; }
+.studio[data-motion="on"] .brick[data-in] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.studio[data-motion="on"] .brick[style*="--r"] { transition-duration: 160ms; transition-delay: 0ms; z-index: 1; }
 .studio[data-motion="on"] .brick:not([data-in]) { transform: translateY(-40px); opacity: 0; }
 .studio[data-motion="on"] .slab .stud:not(.stud-empty) { transition: opacity 120ms; }
 .studio[data-motion="on"] .slab:not([data-in]) .stud:not(.stud-empty) { opacity: 0; }
+
+/* ---------- Tied to the scroll position. Browsers without scroll timelines show the end state. ---------- */
+@supports (animation-timeline: view()) {
+  .studio[data-motion="on"] {
+    /* Words light up in reading order. */
+    .lead { view-timeline: --lead; }
+    .lit { animation: lit linear both; animation-timeline: --lead; animation-range: cover calc(14% + var(--i) * 1%) cover calc(22% + var(--i) * 1%); }
+
+    /* Headings are pulled up from behind an edge; the giant ones also slide in sideways. */
+    .head h2, .school h2, .contact h2 { animation: pull linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    h2.big { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .kit > div { animation: row linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .job-text, .planned { animation: row linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+
+    /* A project sinks back while the next one is seated on it; its picture grows as it arrives. */
+    .stack { timeline-scope: --slab-0, --slab-1, --slab-2, --slab-3, --slab-4, --slab-5; }
+    .slab { view-timeline: var(--mine); }
+    .slab:not(:last-child) { animation: sink linear both; animation-timeline: var(--next); animation-range: entry 0% entry 100%; }
+    .slab .mosaic { animation: grow linear both; animation-timeline: var(--mine); animation-range: entry 0% entry 100%; }
+
+    /* How far down the page you are. */
+    .bar-nav::after { content: ""; position: absolute; inset: auto 20px 0; height: 3px; border-radius: 3px; background: var(--red); transform-origin: 0 50%; animation: progress linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes lit { from { opacity: 0.16; } }
+@keyframes pull { from { transform: translateY(90px); clip-path: inset(-10% -5% 100% -5%); } to { clip-path: inset(-10% -5% -20% -5%); } }
+@keyframes slide { from { transform: translateX(16vw); } }
+@keyframes row { from { transform: translateX(-56px); opacity: 0; } }
+@keyframes sink { to { transform: scale(0.93); filter: brightness(0.72); } }
+@keyframes grow { from { transform: scale(0.8) rotate(-3deg); } }
+@keyframes progress { from { transform: scaleX(0); } }
 
 /* ---------- Contact ---------- */
 .contact {

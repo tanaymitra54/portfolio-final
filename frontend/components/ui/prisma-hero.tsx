@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEventHandler } from "react";
+import { useRef, type MouseEventHandler, type ReactNode } from "react";
 import { domAnimation, LazyMotion, MotionConfig, useInView } from "framer-motion";
 import * as m from "framer-motion/m";
 import { ArrowRight } from "lucide-react";
@@ -37,51 +37,31 @@ interface PrismaHeroProps {
   heading: string;
   text: string;
   cta: { label: string; href: string; onClick?: MouseEventHandler<HTMLAnchorElement> };
-  video: string;
-  poster: string;
-  /** False stops the video, the parallax and the entrance movement. */
+  /** The moving picture behind the text. It can read --p (scroll, 0 to 1), --mx and --my (pointer). */
+  children: ReactNode;
+  /** False stops the parallax and the entrance movement. */
   animate: boolean;
 }
 
-export function PrismaHero({ word, heading, text, cta, video, poster, animate }: PrismaHeroProps) {
+export function PrismaHero({ word, heading, text, cta, children, animate }: PrismaHeroProps) {
   const stage = useRef<HTMLElement>(null);
-  const clip = useRef<HTMLVideoElement>(null);
   const title = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const el = clip.current;
-    if (!el) return;
-    // A browser may refuse autoplay (low power mode); the poster stays up in that case.
-    if (animate) el.play().catch(() => {});
-    else el.pause();
-  }, [animate]);
-
   useScrub(stage, "pin", animate, ({ p, mx, my }) => {
-    if (clip.current) clip.current.style.transform = `translate3d(${mx * -1.6}%, ${my * -1.6 + p * 5}%, 0) scale(${1.04 + p * 0.12})`;
+    for (const [name, v] of [["--p", p], ["--mx", mx], ["--my", my]] as const) stage.current?.style.setProperty(name, v.toFixed(4));
     if (title.current) title.current.style.transform = `translate3d(0, ${p * -26}svh, 0)`;
   });
 
   return (
     <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion={animate ? "never" : "always"}>
-      <header className="relative h-[200svh] bg-[#0c0c0c] text-[#e1e0cc]" id="home" data-section="home" ref={stage}>
-        <div className="sticky top-0 h-svh min-h-[480px] overflow-hidden rounded-2xl md:rounded-[2rem]">
-          <video
-            ref={clip}
-            className="absolute inset-x-0 top-0 h-[82%] w-full object-cover object-[52%_50%] md:h-full will-change-transform"
-            src={video}
-            poster={poster}
-            preload={animate ? "auto" : "none"}
-            loop
-            muted
-            playsInline
-            aria-hidden="true"
-            tabIndex={-1}
-          />
+      <header className="prisma-stage relative bg-[#0c0c0c] text-[#e1e0cc]" id="home" data-section="home" ref={stage}>
+        <div className="prisma-pin sticky top-0 overflow-hidden rounded-2xl md:rounded-[2rem]">
+          {children}
           <div className="noise-overlay pointer-events-none absolute inset-0 opacity-70 mix-blend-overlay" />
           <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/30 via-transparent via-35% to-[#0c0c0c] to-78% md:via-45% md:to-black/85 md:to-100%" />
 
-          <div ref={title} className="absolute inset-x-0 bottom-0 px-5 pb-28 md:px-10 md:pb-12">
+          <div ref={title} className="prisma-text absolute inset-x-0 px-5 pb-28 md:px-10 md:pb-12">
             <div className="grid grid-cols-12 items-end gap-x-6 gap-y-5">
               <h1 className="col-span-12 text-[min(33vw,40svh)] leading-[0.95] font-medium tracking-[-0.06em] text-[#e1e0cc]! lg:col-span-8 lg:text-[min(24vw,56svh)]">
                 <span className="sr-only">{heading}</span>

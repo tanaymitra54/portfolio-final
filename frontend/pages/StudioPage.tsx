@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowUpRight, Check, Copy, FileText, Volume2, VolumeX } from "lucide-react";
 import "../studio.css";
 import { StackLine } from "../stackMarks";
 import { PrismaHero } from "@/components/ui/prisma-hero";
+import { CliffScene } from "../studio/CliffScene";
 import { Experience } from "../studio/Experience";
 import { Mosaic } from "../studio/Mosaic";
 import { useBuildIn, useScrub } from "../studio/motion";
@@ -66,13 +67,18 @@ export function StudioPage() {
   }, [hash]);
 
   useEffect(() => {
+    const sections = [...(root.current?.querySelectorAll("[data-section]") ?? [])];
+    const crossing = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setSection(e.target.getAttribute("data-section") ?? "home");
+        for (const e of entries) crossing[e.isIntersecting ? "add" : "delete"](e.target);
+        // Plates overlap the pinned hero, so the one lowest in the page is the one on top.
+        const top = sections.filter((n) => crossing.has(n)).pop();
+        if (top) setSection(top.getAttribute("data-section") ?? "home");
       },
       { rootMargin: "-45% 0px -54% 0px" },
     );
-    root.current?.querySelectorAll("[data-section]").forEach((n) => io.observe(n));
+    sections.forEach((n) => io.observe(n));
     return () => io.disconnect();
   }, []);
 
@@ -120,17 +126,19 @@ export function StudioPage() {
         heading="Tanay Mitra, software engineer"
         text="I’m Tanay Mitra, a software engineer working across full stack, AI, and product. I like making things feel right."
         cta={{ label: "See the work", href: "#work", onClick: (e) => go(e, "work") }}
-        video="/hero/cliff.mp4"
-        poster="/hero/cliff.jpg"
         animate={motion}
-      />
+      >
+        <CliffScene animate={motion} />
+      </PrismaHero>
 
       <section className="plate about" id="about" data-section="about">
         <div className="wrap">
           <p className="lead">
-            Shipping product engineering at KGen, and research at Samsung PRISM. I build full stack systems and machine
-            learning, with a soft spot for{" "}
-            <span className="micro">
+            <Lit from={0}>
+              Shipping product engineering at KGen, and research at Samsung PRISM. I build full stack systems and machine
+              learning, with a soft spot for
+            </Lit>
+            <span className="micro lit" style={{ "--i": 22 } as CSSProperties}>
               micro
               <button
                 className="switch"
@@ -147,7 +155,7 @@ export function StudioPage() {
                 <i />
               </button>
             </span>{" "}
-            interactions: the small moments that make a product feel right.
+            <Lit from={23}>interactions: the small moments that make a product feel right.</Lit>
           </p>
           <div className="actions">
             <a className="btn btn-red" href="/Tanay-Mitra-Resume.pdf" target="_blank" rel="noreferrer">
@@ -178,7 +186,7 @@ export function StudioPage() {
           <h2 className="big">Selected work</h2>
           <div className="stack">
             {WORK.map((p, i) => (
-              <article className={`slab slab-${p.color}`} key={p.id} style={{ "--i": i } as CSSProperties} data-build>
+              <article className={`slab slab-${p.color}`} key={p.id} style={{ "--i": i, "--mine": `--slab-${i}`, "--next": `--slab-${i + 1}` } as CSSProperties} data-build>
                 <div className="slab-text">
                   <h3>{p.title}</h3>
                   <p className="kicker">{p.kicker}</p>
@@ -201,7 +209,7 @@ export function StudioPage() {
           </div>
 
           <h2 className="big" id="projects">Personal projects</h2>
-          <div className="bricks">
+          <div className="bricks" onPointerMove={tilt} onPointerOut={untilt}>
             {PERSONAL.map((p) => (
               <article className="brick" key={p.id} data-build>
                 <Mosaic rows={p.mosaic} />
@@ -254,6 +262,33 @@ export function StudioPage() {
       </footer>
     </div>
   );
+}
+
+/** Words that light up one after another as the paragraph scrolls through the screen. */
+function Lit({ children, from }: { children: string; from: number }) {
+  return children.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      <span className="lit" style={{ "--i": from + i } as CSSProperties}>
+        {word}
+      </span>{" "}
+    </Fragment>
+  ));
+}
+
+/** A brick leans towards the mouse, as if pressed on that side. */
+function tilt(e: PointerEvent<HTMLElement>) {
+  const brick = (e.target as Element).closest<HTMLElement>(".brick");
+  if (!brick || e.pointerType !== "mouse") return;
+  const r = brick.getBoundingClientRect();
+  brick.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
+  brick.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -9}deg`);
+}
+
+function untilt(e: PointerEvent<HTMLElement>) {
+  const brick = (e.target as Element).closest<HTMLElement>(".brick");
+  if (!brick || brick.contains(e.relatedTarget as Node | null)) return;
+  brick.style.removeProperty("--rx");
+  brick.style.removeProperty("--ry");
 }
 
 function RepoLink({ href, title }: { href: string; title: string }) {
