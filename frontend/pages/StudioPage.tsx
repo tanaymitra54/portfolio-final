@@ -22,9 +22,10 @@ const NAV = [
 const TOOLKIT = [
   ["Languages", [["Python", "python"], ["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Java", "java"], ["C", "c"], ["C++", "cplusplus"]]],
   ["Frontend", [["React", "react"], ["Next.js", "next"], ["Tailwind CSS", "tailwind"], ["HTML", "html"], ["CSS", "css"]]],
-  ["Backend", [["Node.js", "node"], ["Express", "express"], ["Flask", "flask"], ["FastAPI", "fastapi"]]],
+  ["Backend", [["Node.js", "node"], ["Express", "express"], ["Flask", "flask"], ["FastAPI", "fastapi"], ["Spring Boot", "spring"]]],
   ["AI", [["scikit-learn", "sklearn"], ["TensorFlow", "tensorflow"], ["LangChain", "langchain"], ["NLP", "nlp"]]],
   ["Data", [["Postgres", "postgres"], ["Firebase", "firebase"], ["Supabase", "supabase"], ["MongoDB", "mongodb"], ["MySQL", "mysql"]]],
+  ["Cloud and tools", [["AWS", "aws"], ["Docker", "docker"], ["Kubernetes", "kubernetes"], ["Linux", "linux"], ["Git", "git"]]],
 ] as const;
 
 function chennaiTime() {

@@ -161,6 +161,26 @@ export const WORK: Slab[] = [
 
 export const PERSONAL: Project[] = [
   {
+    id: "candyai",
+    title: "CandyAI",
+    kicker: "Private dictation for macOS",
+    role: "Solo build",
+    stack: "Rust, TypeScript, Tauri, Metal",
+    blurb: "Hold a key, speak, and the words appear at your cursor. Runs a 600M parameter model on the Mac: 49 seconds of audio in 4.2 on an M1.",
+    href: `${GH}/candyAI`,
+    mosaic: ["...R....", "...R..R.", ".R.R..R.", ".R.RR.RR", ".R.RR.RR", ".R.R..R.", "...R..R.", "...R...."],
+  },
+  {
+    id: "things4",
+    title: "Things 4",
+    kicker: "Local-first task manager",
+    role: "Solo build",
+    stack: "Swift, AppKit, SQLite",
+    blurb: "Native macOS task manager with an AI sidebar. Every AI change is a card you approve. No account, no telemetry.",
+    href: `${GH}/things4`,
+    mosaic: ["BB......", "BB.KKKKK", "........", "BB......", "BB.KKKK.", "........", "GG......", "GG.KKKKK"],
+  },
+  {
     id: "wellwise",
     title: "Well-Wise",
     kicker: "Health risk models",

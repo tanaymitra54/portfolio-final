@@ -6,7 +6,7 @@ type Job = { org: string; text: string; from: Month; to?: Month; color: string; 
 /** Newest first, so the wall reads as built from the bottom up. */
 const JOBS: Job[] = [
   {
-    org: "Kratos Gamers Network (KGen)",
+    org: "Kratos Gamers Network (KGen) and Humyn Labs",
     text: "SDE intern on a prediction market. Trading APIs, database integrity, SEO, and generative search.",
     from: [2026, 8],
     color: "#1b5fc9",
@@ -34,11 +34,33 @@ const JOBS: Job[] = [
     color: "#1f7a43",
   },
   {
+    org: "Bluestock",
+    text: "SDE intern. Built and improved core features of a stock market research platform.",
+    from: [2025, 8],
+    to: [2025, 12],
+    color: "#1b5fc9",
+  },
+  {
     org: "TakeUForward",
     text: "Campus ambassador. Introduced 50+ students to DSA and ran coding workshops at VIT Chennai.",
     from: [2025, 7],
     to: [2025, 12],
     color: "#e8692c",
+    ink: "#16181a",
+  },
+  {
+    org: "Perplexity",
+    text: "Campus ambassador. Introduced students to AI-powered research tools.",
+    from: [2025, 7],
+    to: [2025, 12],
+    color: "#16181a",
+  },
+  {
+    org: "EazyByts",
+    text: "Web development intern. Responsive interfaces wired to REST APIs.",
+    from: [2025, 7],
+    to: [2025, 10],
+    color: "#f6b91c",
     ink: "#16181a",
   },
   {
@@ -68,6 +90,21 @@ export function Experience() {
           <h2>Experience, counted in studs</h2>
           <p>One stud is one month.</p>
         </div>
+
+        <article className="job next">
+          <div className="job-text">
+            <h3>Futures First</h3>
+            <p className="when">Upcoming, from May 2027</p>
+            <p>
+              Intern, International Markets, at a proprietary trading firm. Two internships, with a full-time offer on
+              completion.
+            </p>
+          </div>
+          <div className="planned">
+            <div style={{ "--n": 3 } as CSSProperties}>May to Jul 2027</div>
+            <div style={{ "--n": 6 } as CSSProperties}>Jan to Jun 2028</div>
+          </div>
+        </article>
 
         <div className="months" style={{ "--months": total } as CSSProperties}>
           <div className="job axis" aria-hidden="true">
@@ -123,9 +160,10 @@ export function Experience() {
             <p className="when">2024 to 2028</p>
           </article>
           <article>
-            <h3>Kendriya Vidyalaya</h3>
-            <p>New Bongaigaon. 98%.</p>
-            <p className="when">2015 to 2022</p>
+            <h3>Clubs at VIT Chennai</h3>
+            <p>Robotics Club, technical member. Joined Sep 2024.</p>
+            <p>Tech Researchers Club, web developer. Joined Sep 2024.</p>
+            <p>IoTHINC, technical team. Joined Feb 2025.</p>
           </article>
         </div>
       </div>
