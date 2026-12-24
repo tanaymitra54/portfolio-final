@@ -21,6 +21,7 @@
     "@tanstack/react-query": "^5.81.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^0.484.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -39,13 +40,13 @@
     "vite": "^6.3.5"
   },
   "optionalDependencies": {
-    "rollup": "^4.44.1",
-    "@rollup/rollup-linux-x64-gnu": "^4.46.2",
-    "@rollup/rollup-linux-x64-musl": "^4.46.2",
+    "@esbuild/linux-x64": "0.25.8",
     "@rollup/rollup-linux-arm64-gnu": "^4.46.2",
     "@rollup/rollup-linux-arm64-musl": "^4.46.2",
-    "@esbuild/linux-x64": "0.25.8",
+    "@rollup/rollup-linux-x64-gnu": "^4.46.2",
+    "@rollup/rollup-linux-x64-musl": "^4.46.2",
     "@tailwindcss/oxide-linux-x64-gnu": "4.1.11",
-    "lightningcss-linux-x64-gnu": "1.30.1"
+    "lightningcss-linux-x64-gnu": "1.30.1",
+    "rollup": "^4.44.1"
   }
 }

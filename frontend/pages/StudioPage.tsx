@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { ArrowUpRight, Check, Copy, FileText, Volume2, VolumeX } from "lucide-react";
 import "../studio.css";
 import { StackLine } from "../stackMarks";
-import { Hero } from "../studio/Hero";
+import { PrismaHero } from "@/components/ui/prisma-hero";
 import { Experience } from "../studio/Experience";
 import { Mosaic } from "../studio/Mosaic";
 import { useBuildIn, useScrub } from "../studio/motion";
@@ -115,7 +115,15 @@ export function StudioPage() {
         </button>
       </nav>
 
-      <Hero motion={motion} onPlace={() => thock(muted, 1.1)} />
+      <PrismaHero
+        word="Tanay"
+        heading="Tanay Mitra, software engineer"
+        text="I’m Tanay Mitra, a software engineer working across full stack, AI, and product. I like making things feel right."
+        cta={{ label: "See the work", href: "#work", onClick: (e) => go(e, "work") }}
+        video="/hero/cliff.mp4"
+        poster="/hero/cliff.jpg"
+        animate={motion}
+      />
 
       <section className="plate about" id="about" data-section="about">
         <div className="wrap">

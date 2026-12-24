@@ -1,4 +1,4 @@
-/* The home page is a stack of baseplates. Colours are sampled from the brick scene in public/scene. */
+/* The home page is a stack of baseplates. Brick colours are sampled from art/hero-diorama. */
 .studio {
   --red: #cc2831;
   --red-deep: #8f1620;
@@ -10,7 +10,8 @@
   --yellow: #f6b91c;
   --out: cubic-bezier(0.23, 1, 0.32, 1);
   --stud: 44px;
-  background: var(--red);
+  --cream: #e1e0cc;
+  background: #0c0c0c;
   color: var(--ink);
   font-size: 17px;
   line-height: 1.55;
@@ -20,7 +21,7 @@
 .studio ::selection { background: var(--yellow); color: var(--ink); }
 .studio :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
 
-.studio h1, .studio h2, .studio h3 { color: inherit; font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.studio h2, .studio h3 { color: inherit; font-weight: 700; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
 .studio h2 { font-size: clamp(36px, 5vw, 68px); }
 .studio h2.big { font-size: clamp(48px, 9vw, 128px); }
 .studio .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
@@ -42,16 +43,15 @@
 .bar-nav {
   position: fixed;
   z-index: 50;
-  top: 16px;
+  top: 0;
   left: 50%;
   translate: -50% 0;
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
-  background: var(--white);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+  border-radius: 0 0 20px 20px;
+  background: #000;
   white-space: nowrap;
 }
 .bar-nav a, .bar-nav button {
@@ -60,72 +60,23 @@
   justify-content: center;
   height: 44px;
   padding: 0 16px;
-  border-radius: 8px;
+  border-radius: 16px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--cream);
   cursor: pointer;
   transition: background-color 160ms, color 160ms, transform 140ms var(--out);
 }
 .bar-nav .bar-name { font-weight: 700; }
 .bar-nav button { width: 44px; padding: 0; }
 .bar-nav svg { width: 18px; height: 18px; }
-.bar-nav a[aria-current] { background: var(--ink); color: var(--white); }
+.bar-nav a[aria-current] { background: var(--cream); color: #000; }
 .bar-nav :active { transform: scale(0.97); }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; height: 250vh; height: 250svh; color: var(--white); }
-.hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: var(--red); }
-
-.wall, .contact {
-  background-color: var(--red);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='23.5' cy='24.5' r='13' fill='%23a91d26'/%3E%3Ccircle cx='22' cy='22' r='13' fill='%23cf2d36'/%3E%3C/svg%3E");
+/* ---------- Hero: film grain (layout lives in components/ui/prisma-hero.tsx) ---------- */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
-.wall { position: absolute; inset: 0; cursor: pointer; }
-.ghost, .placed { position: absolute; height: 44px; border-radius: 4px; pointer-events: none; }
-.ghost { width: 132px; background: rgb(255 255 255 / 0.16); opacity: 0; transition: opacity 160ms; }
-.placed {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='23.5' cy='24.5' r='13' fill='%23000' opacity='.28'/%3E%3Ccircle cx='22' cy='22' r='13' fill='%23fff' opacity='.14'/%3E%3C/svg%3E");
-  box-shadow: 2px 4px 6px rgb(0 0 0 / 0.35);
-  animation: seat 260ms var(--out);
-}
-@keyframes seat { from { transform: scale(1.35); opacity: 0; } }
-
-.hero-title {
-  position: absolute;
-  inset: max(92px, 12svh) 24px auto;
-  text-align: center;
-  pointer-events: none;
-}
-.hero-title h1 { font-size: min(13vw, 21svh, 196px); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; }
-.hero-title h1 span { display: block; }
-.hero-title p { margin: 24px auto 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; line-height: 1.4; text-wrap: balance; }
-
-/* The scene is as wide as the page but never taller than it can afford, and always sits on the floor. */
-.scene {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: max(104vw, 105svh);
-  aspect-ratio: 16 / 9;
-  /* On short, wide screens the scene sinks so the figure never covers the introduction. */
-  translate: -49.3% max(0px, 58.5vw - 102svh);
-  pointer-events: none;
-}
-.scene::after { content: ""; position: absolute; inset: 94% 0 -1px; background: #0c0c0c; z-index: -1; }
-/* Desk shadow behind the figure, so no wall shows through when the layers part. */
-.scene::before { content: ""; position: absolute; inset: 86.5% 41% 0 39%; background: #14160f; z-index: -1; }
-.layer { position: absolute; inset: 0; }
-.layer img { width: 100%; height: 100%; max-width: none; will-change: transform; transform-origin: 49.3% 100%; user-select: none; }
-
-/* One entrance, on load: the scene is set down piece by piece. */
-.studio[data-motion="on"] .layer { animation: rise 900ms var(--out) backwards; }
-.studio[data-motion="on"] .layer-left { animation-delay: 80ms; }
-.studio[data-motion="on"] .layer-right, .studio[data-motion="on"] .layer-train { animation-delay: 180ms; }
-.studio[data-motion="on"] .layer-figure { animation-delay: 320ms; }
-.studio[data-motion="on"] .layer-drones { animation: descend 1200ms 420ms var(--out) backwards; }
-@keyframes rise { from { transform: translateY(45%); } }
-@keyframes descend { from { transform: translateY(-80%); } }
 
 /* ---------- Plates ---------- */
 .plate { position: relative; z-index: 1; }
@@ -293,6 +244,10 @@
 .studio[data-motion="on"] .slab:not([data-in]) .stud:not(.stud-empty) { opacity: 0; }
 
 /* ---------- Contact ---------- */
+.contact {
+  background-color: var(--red);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='23.5' cy='24.5' r='13' fill='%23a91d26'/%3E%3Ccircle cx='22' cy='22' r='13' fill='%23cf2d36'/%3E%3C/svg%3E");
+}
 .contact { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); padding: 128px 0 0; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
 .contact::before { background: var(--red); }
 .contact h2 { max-width: 9.5em; font-size: clamp(48px, 8.4vw, 120px); font-weight: 800; line-height: 0.94; letter-spacing: -0.04em; }
@@ -306,7 +261,7 @@
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .bar-nav a:not([aria-current]):hover, .bar-nav button:hover { background: #dfe4e6; }
+  .bar-nav a:not([aria-current]):hover, .bar-nav button:hover { background: #2a2a26; }
   .btn-red:hover { background: #ab1c25; }
   .btn-ink:hover { background: #33383c; }
   .btn-white:hover { background: #dfe4e6; }
@@ -331,14 +286,9 @@
 @media (max-width: 767px) {
   .studio { font-size: 16px; --stud: 36px; }
   .studio .wrap { width: calc(100% - 40px); }
-  .bar-nav { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); gap: 2px; }
+  .bar-nav { border-radius: 20px; top: auto; bottom: max(12px, env(safe-area-inset-bottom)); gap: 2px; }
   .bar-nav .bar-name { display: none; }
   .bar-nav a { padding: 0 12px; }
-  .hero-title { inset-inline: 16px; top: 9svh; }
-  .hero-title h1 { font-size: min(19vw, 15svh); white-space: nowrap; }
-  .hero-title h1 span:first-child { font-size: 0.72em; }
-  .scene { width: max(215vw, 122svh); bottom: 40px; }
-  .scene::after { bottom: -42px; }
   .about { padding: 88px 0 72px; }
   .kit { margin-top: 72px; }
   .kit > div { grid-template-columns: 1fr; gap: 10px; }
@@ -372,5 +322,3 @@
 @media (prefers-reduced-motion: reduce) {
   .studio *, .studio *::before { animation: none !important; transition: none !important; }
 }
-.studio[data-motion="off"] .hero { height: 200vh; height: 200svh; }
-.studio[data-motion="off"] .placed { animation: none; }
