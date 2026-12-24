@@ -32,10 +32,10 @@ export function StackLine({ items }: { items: { name: string; icon: string }[] }
       {items.map((item) => (
         <span className="kit-item" key={item.name}>
           {item.icon === "nlp" ? (
-            <Brain aria-hidden="true" size={16} color="#f4efe6" />
+            <Brain aria-hidden="true" size={20} />
           ) : (
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill={marks[item.icon].color} d={marks[item.icon].d} />
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d={marks[item.icon].d} />
             </svg>
           )}
           {item.name}

@@ -1,84 +1,47 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import backend from "~backend/client";
 
+const day = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" });
+
 export function BlogPage() {
-  const { data: blogData, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["blog-posts"],
     queryFn: () => backend.portfolio.listBlogPosts(),
+    retry: 1,
   });
-
-  const posts = blogData?.posts || [];
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center">
-          <div className="animate-pulse">Loading blog posts...</div>
-        </div>
-      </div>
-    );
-  }
+  const posts = data?.posts ?? [];
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div className="text-center mb-16">
-        <h1 className="text-5xl font-bold mb-6 text-primary">Blog</h1>
-        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          Thoughts, tutorials, and insights about web development, technology, and the creative process 
-          behind building digital experiences.
-        </p>
-      </div>
+    <div className="container py-20">
+      <h1 className="mb-12 text-6xl sm:text-8xl">Blog</h1>
 
-      {posts.length === 0 ? (
-        <div className="text-center py-20">
-          <p className="text-muted-foreground text-lg">No blog posts found.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.map((post) => (
-            <Card key={post.id} className="card group cursor-pointer">
-              {post.featuredImageUrl && (
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={post.featuredImageUrl}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              )}
-              <CardHeader>
-                <CardTitle className="line-clamp-2 group-hover:text-primary transition-colors">
-                  <Link to={`/blog/${post.slug}`}>
-                    {post.title}
-                  </Link>
-                </CardTitle>
-                <CardDescription className="font-medium">
-                  {new Date(post.createdAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                  })}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground line-clamp-3 mb-6 leading-relaxed">
-                  {post.excerpt || post.content.substring(0, 150) + "..."}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary" className="badge">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+      {isLoading && <p className="text-lg">Loading posts</p>}
+
+      {isError && (
+        <div className="text-lg">
+          <p className="mb-6">The posts could not be loaded. The blog service is not responding.</p>
+          <Button className="h-11" onClick={() => refetch()}>Try again</Button>
         </div>
       )}
+
+      {!isLoading && !isError && posts.length === 0 && <p className="text-lg">No posts published yet.</p>}
+
+      <div className="max-w-4xl">
+        {posts.map((post) => (
+          <article key={post.id} className="border-t py-8">
+            <h2 className="mb-2 text-3xl">
+              <Link className="hover:underline underline-offset-4" to={`/blog/${post.slug}`}>
+                {post.title}
+              </Link>
+            </h2>
+            <p className="mb-4 text-muted-foreground">{day.format(new Date(post.createdAt))}</p>
+            <p className="max-w-[65ch] text-lg">{post.excerpt || post.content.substring(0, 150) + "..."}</p>
+            {post.tags.length > 0 && <p className="mt-4 font-medium">{post.tags.join(", ")}</p>}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

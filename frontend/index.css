@@ -2,6 +2,13 @@
 
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @utility container {
@@ -14,50 +21,39 @@
 }
 
 :root {
-  /* Warm light theme (like the screenshot) */
-  --background: #f5f2ed; /* creamy gray */
-  --foreground: #1b1b1b; /* near-black */
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #0f172a; /* deep slate for headings/links */
-  --primary-foreground: #ffffff;
-  --secondary: #f1eee7; /* warm light gray */
-  --secondary-foreground: #1f2937;
-  --muted: #eee9e0;
-  --muted-foreground: #6b7280; /* medium gray text */
-  --accent: #111827; /* dark accent */
-  --accent-foreground: #f9fafb;
-  --destructive: #ef4444;
-  --border: oklch(0 0 0 / 10%);
-  --input: oklch(0 0 0 / 10%);
-  --ring: #111827;
-  --chart-1: #111827;
+  /* Same bricks as the home page (studio.css): grey plate, white bricks, red for actions. */
+  --radius: 0.5rem;
+  --background: #d6dbdf;
+  --foreground: #16181a;
+  --card: #f6f7f5;
+  --card-foreground: #16181a;
+  --popover: #f6f7f5;
+  --popover-foreground: #16181a;
+  --primary: #16181a;
+  --primary-foreground: #f6f7f5;
+  --secondary: #c3cace;
+  --secondary-foreground: #16181a;
+  --muted: #c9d0d4;
+  --muted-foreground: #42494e;
+  --accent: #c3cace;
+  --accent-foreground: #16181a;
+  --destructive: #b81f29;
+  --border: rgb(22 24 26 / 0.18);
+  --input: rgb(22 24 26 / 0.3);
+  --ring: #16181a;
+  --chart-1: #16181a;
   --chart-2: #6b7280;
   --chart-3: #9ca3af;
   --chart-4: #d1d5db;
-  --chart-5: #111827;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #111827;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f4f6;
-  --sidebar-accent-foreground: #111827;
-  --sidebar-border: oklch(0 0 0 / 10%);
-  --sidebar-ring: #9ca3af;
-
-  /* Page surface + grid (light) */
-  --page-bg: #f4efe7; /* match creamy background */
-  --grid: color-mix(in oklab, #9aa3ad 35%, transparent); /* slightly stronger for visibility */
-  --grid-strong: color-mix(in oklab, #9aa3ad 22%, transparent); /* larger squares outline */
-  --aurora-1: #00000000; /* no aurora on light theme */
-  --aurora-2: #00000000;
-  --dot: color-mix(in oklab, black 20%, transparent);
-  --dot-strong: color-mix(in oklab, black 28%, transparent);
-  /* Cursor position for interactive effects (set via JS) */
-  --mouse-x: 50vw;
-  --mouse-y: 50vh;
+  --chart-5: #16181a;
+  --sidebar: #f6f7f5;
+  --sidebar-foreground: #16181a;
+  --sidebar-primary: #16181a;
+  --sidebar-primary-foreground: #f6f7f5;
+  --sidebar-accent: #c3cace;
+  --sidebar-accent-foreground: #16181a;
+  --sidebar-border: rgb(22 24 26 / 0.18);
+  --sidebar-ring: #16181a;
 }
 
 .dark {
@@ -147,108 +143,16 @@
     @apply border-border outline-ring/50;
   }
   html {
-    color-scheme: light dark;
-    background-color: var(--page-bg);
+    color-scheme: light;
+    background-color: var(--background);
+    font-family: "Rubik", system-ui, sans-serif;
   }
   body {
-    @apply antialiased text-[var(--foreground)] min-h-screen;
-    background-color: transparent;
-    position: relative;
-    isolation: isolate; /* allow ::before/::after behind content but above html bg */
-    z-index: 1;
+    @apply antialiased text-foreground min-h-screen;
   }
-}
-
-/* Subtle line grid overlay (fine) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px; /* match screenshot scale */
-  opacity: 0.38; /* slightly stronger fine grid */
-}
-
-/* Larger line grid (no aurora on light theme) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
-    /* cursor-follow highlight */
-    radial-gradient(220px 220px at var(--mouse-x) var(--mouse-y), rgba(0,0,0,0.06), transparent 60%);
-  background-size: 160px 160px, 160px 160px, 100% 100%; /* larger squares for subtle outline */
-  background-position: 0 0, 0 0, 0 0;
-  opacity: 0.38; /* slightly stronger large grid */
-}
-
-/* Headings: bold, elegant */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--primary);
-}
-
-/* Algerian-like display for hero name */
-.algerian-like {
-  font-family: 'Cinzel Decorative', 'Cinzel', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  /* refined high-contrast look */
-  color: var(--primary);
-  /* subtle shadow for elegance on light bg */
-  text-shadow: 0 1px 0 rgba(0,0,0,0.05);
-}
-
-/* Card hover: subtle lift and glow */
-.card {
-  transition: transform 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
-}
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
-}
-
-/* Link hover underline animation */
-a {
-  position: relative;
-  text-decoration: none;
-}
-a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 0;
-  height: 2px;
-  background: var(--primary);
-  transition: width 250ms ease;
-}
-a:hover::after {
-  width: 100%;
-}
-
-@keyframes aurora-move {
-  0% {
-    background-position: 0 0, 0 0, 0% 10%, 85% 90%;
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--primary);
   }
-  50% {
-    background-position: 0 0, 0 0, 10% 0%, 90% 85%;
-  }
-  100% {
-    background-position: 0 0, 0 0, 15% 5%, 95% 80%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::after { animation: none; }
 }

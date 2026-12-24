@@ -129,7 +129,7 @@ export function ContactPage() {
                 </div>
                 <Button 
                   type="submit" 
-                  className="w-full btn-primary font-semibold py-3 glow-green"
+                  className="w-full btn-primary font-semibold py-3"
                   disabled={submitMutation.isPending}
                 >
                   {submitMutation.isPending ? (

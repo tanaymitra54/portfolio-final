@@ -236,7 +236,7 @@ export function SettingsAdmin() {
           </CardContent>
         </Card>
 
-        <Button type="submit" disabled={updateMutation.isPending} className="btn-primary glow-green">
+        <Button type="submit" disabled={updateMutation.isPending}>
           {updateMutation.isPending ? "Saving..." : "Save Settings"}
         </Button>
       </form>

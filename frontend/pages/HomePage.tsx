@@ -42,7 +42,7 @@ export function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/projects">
-                <Button size="lg" className="w-full sm:w-auto btn-primary font-semibold px-8 py-3 glow-green">
+                <Button size="lg" className="w-full sm:w-auto btn-primary font-semibold px-8 py-3">
                   View My Work
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>

@@ -18,7 +18,7 @@ export function BlogPostPage() {
     return (
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
-          <div className="animate-pulse">Loading blog post...</div>
+          <p className="text-lg">Loading post</p>
         </div>
       </div>
     );
@@ -33,7 +33,7 @@ export function BlogPostPage() {
             The blog post you're looking for doesn't exist.
           </p>
           <Link to="/blog">
-            <Button className="btn-primary glow-green">
+            <Button>
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Blog
             </Button>

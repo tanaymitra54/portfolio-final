@@ -25,7 +25,7 @@ export function AdminRoute({ children }: PropsWithChildren) {
           </p>
           <div>
             <Link to="/admin-login">
-              <Button className="btn-primary glow-green">Go to Admin Login</Button>
+              <Button>Go to Admin Login</Button>
             </Link>
           </div>
         </div>
